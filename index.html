@@ -477,6 +477,23 @@ details.full[open] summary{margin-bottom:16px}
 .tg:has(input:checked){border-color:var(--primary);background:var(--light-green);color:var(--primary)}
 .tg input{width:20px;height:20px;accent-color:var(--primary)}
 @media(min-width:900px){.dotsnav{display:none}}
+.page-top{padding-top:28px}
+.page-hero{display:grid;margin-bottom:28px;min-height:0}
+.page-hero h1{color:inherit;font-size:clamp(28px,3.2vw,var(--fs-title));margin:0 0 8px}
+.page-hero p{margin:0}
+@media(min-width:900px){.page-hero.bn.b1{padding:44px 56px}}
+.cmine{background:var(--light-green);color:var(--text)}
+.cmine>.bdg{background:var(--surface);color:var(--primary)}
+.cmine h2{color:var(--text)}
+.cmine p{color:var(--text-2)}
+.cmine .rc{border-color:var(--border)}
+.cmine .btn.co{background:var(--primary);color:var(--on-primary)}
+.cmine .btn.co:hover{background:var(--primary-hover)}
+.cmine .btn.line{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.cmine .btn.line:hover{background:var(--surface-2)}
+@media(min-width:960px){.side{top:100px}}
+.rc{align-content:start}
+@media(max-width:599px){.bn>div:first-child{padding-right:72px}}
 footer{border-top:1px solid var(--border);color:var(--text-2);font-size:var(--fs-small);background:var(--surface)}
 </style>
 </head>
@@ -542,10 +559,9 @@ footer{border-top:1px solid var(--border);color:var(--text-2);font-size:var(--fs
 <section id="v-start" data-view hidden><div class="wrap"><div class="ob" id="ob"></div></div></section>
 
 <!-- 스터디 -->
-<section id="v-studies" data-view hidden><div class="wrap sec">
-  <h1>스터디·챌린지</h1>
+<section id="v-studies" data-view hidden><div class="wrap sec page-top">
+  <div class="bn b1 page-hero"><div><span class="eyebrow">함께 배우고, 매일 실천해요</span><h1>스터디·챌린지</h1><p>스터디는 정해진 기간 함께 배우는 모임, 챌린지는 매일 작은 실천을 인증하는 모임이에요.</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div></div>
   <div id="stMine"></div>
-  <p class="meta">스터디는 정해진 기간 함께 배우는 모임, 챌린지는 매일 작은 실천을 인증하는 모임이에요.</p>
   <div class="chips" id="catChips" role="group" aria-label="분야"></div>
   <div class="seg" id="typeChips" role="group" aria-label="유형"></div>
   <div class="tools" id="stTools"></div>
@@ -554,10 +570,10 @@ footer{border-top:1px solid var(--border);color:var(--text-2);font-size:var(--fs
 </div></section>
 
 <!-- 커뮤니티 -->
-<section id="v-community" data-view hidden><div class="wrap sec">
+<section id="v-community" data-view hidden><div class="wrap sec page-top">
+  <div class="bn b1 page-hero"><div><span class="eyebrow">함께 나누는 인생 2막</span><h1>커뮤니티</h1><p>고민과 도전, 작은 성과를 비슷한 길을 걷는 동료들과 나눠요.</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
   <div class="cm">
     <div>
-      <h1>커뮤니티</h1>
       <div id="cmMine"></div>
       <div class="chips" id="roomChips" role="group" aria-label="모임방"></div>
       <div id="roomHead"></div>
