@@ -587,7 +587,7 @@ function route(){
   let v=location.hash.slice(1);if(!views.includes(v))v='home';
   if(loggedOut()&&v!=='login'){location.replace('#login');return}
   if(!loggedOut()&&v==='login'){location.replace(onboarded()?'#home':'#start');return}
-  if(!onboarded()&&v!=='start'&&v!=='login'){location.replace('#start');return}
+  if(!onboarded()&&v==='home'){location.replace('#start');return}
   document.body.classList.toggle('onb',v==='start'||v==='login');
   if(v==='login')renderLogin();
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.id!=='v-'+v);
