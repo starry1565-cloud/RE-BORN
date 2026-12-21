@@ -783,13 +783,15 @@ const dlg=$('#dlg');
 document.addEventListener('click',e=>{if(!e.target.closest('#resetAll'))return;
   sheet('처음으로 돌아가기',`<div class="in"><p style="font-size:17px;line-height:1.6">진단 결과와 닉네임, 신청한 프로그램, 참여한 모임방을 지우고 <strong>처음 들어온 사람의 화면</strong>으로 돌아가요.</p><p class="note">커뮤니티에 올린 글은 그대로 남아요. 프로토타입이라 실제 결제 취소는 없어요.</p></div>`,
    `<button class="btn line" data-close style="flex:0 0 auto;padding-inline:22px">취소</button><button class="btn co" id="doReset" style="flex:1;white-space:nowrap">처음으로 돌아가기</button>`);
-  $('#doReset').addEventListener('click',async()=>{
+  $('#doReset').addEventListener('click',async()=>{await resetAll();dlg.close();location.hash='start';route();setTimeout(()=>scrollTo(0,0),0)});
+});
+async function resetAll(){
     const old=joins;profile=null;joins=[];ls.set('profile',null);ls.set('joins',[]);ls.set('skip',false);ls.set('out',false);
     st={i:0,a:{nick:''},phase:'intro',res:null};fFit='전체';fRoom='전체';if($('#pNick'))$('#pNick').value='';
     if(db&&uid){try{await db.doc(`data/users/${uid}/profile`).set({})}catch{}
       for(const j of old){try{await db.doc(`data/users/${uid}/join-${j.programId}`).delete()}catch{}}}
-    dlg.close();location.hash='start';route();setTimeout(()=>scrollTo(0,0),0)});
-});
+    if(typeof saveDraft==='function')saveDraft();$('#login').innerHTML='';renderHome();renderStudies();renderCommunity();renderMe();
+}
 const back='<button class="ibtn" data-close aria-label="닫기">'+ico('x')+'</button>';
 const sheet=(title,inner,foot)=>{dlg.innerHTML=`<div class="dhead"><strong>${title}</strong>${back}</div><div class="dbody">${inner}</div>${foot?`<div class="dfoot">${foot}</div>`:''}`;if(!dlg.open)dlg.showModal();dlg.querySelector('.dbody').scrollTop=0};
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
@@ -1030,6 +1032,7 @@ function renderLogin(){
    <h1>${known&&nk?esc(nk)+' 님,<br>다시 만나 반가워요':'Re:Born에<br>로그인해 주세요'}</h1>
    <p class="meta" style="font-size:17px">로그인하면 진단 결과와 참여 기록을<br>그대로 이어서 볼 수 있어요.</p>
    <button class="btn co w" id="doLogin">${known&&nk?esc(nk)+' 님으로 로그인':'데모 계정으로 로그인'}</button>
+   ${known?`<button class="btn line w" id="lgOther">다른 사람으로 새로 시작하기</button>`:''}
    <div class="lg-or"><span>출시 후 제공 예정</span></div>
    <button class="btn line w" disabled>카카오로 시작하기</button>
    <button class="btn line w" disabled>네이버로 시작하기</button>
@@ -1037,6 +1040,7 @@ function renderLogin(){
    <p class="note">프로토타입에서는 실제 아이디·비밀번호를 받지 않아요.<br>지금 접속한 계정으로 자동 로그인돼요.</p>
    ${known?'':'<button class="skip" id="lgNew">처음이신가요? 3분 진단부터 시작하기</button>'}`;
   $('#doLogin').onclick=()=>{ls.set('out',false);toast(nk?nk+' 님, 다시 오신 걸 환영해요':'로그인했어요');location.hash=onboarded()?'home':'start'};
+  $('#lgOther')?.addEventListener('click',async()=>{await resetAll();toast('새로 시작해요. 먼저 몇 가지만 여쭤볼게요');location.hash='start';route();scrollTo(0,0)});
   $('#lgNew')?.addEventListener('click',()=>{ls.set('out',false);location.hash='start'});
 }
 function renderMe(){
